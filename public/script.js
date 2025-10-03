@@ -18,11 +18,6 @@ form.addEventListener('submit', async function (e) {
 
   // Show a thinking indicator
   const thinkingMessage = appendMessage('bot', 'Gemini is thinking...');
-  const thinkingMessage = appendMessage('bot', '');
-  thinkingMessage.classList.add('thinking');
-  thinkingMessage.innerHTML = `
-    <span></span><span></span><span></span>
-  `;
 
   try {
     const response = await fetch('/chat', {
@@ -43,16 +38,11 @@ form.addEventListener('submit', async function (e) {
       const botMessageObject = { role: 'model', text: data };
       conversationHistory.push(botMessageObject);
       thinkingMessage.textContent = data; // Update the "thinking" message with the actual response
-      thinkingMessage.classList.remove('thinking');
-      thinkingMessage.innerHTML = ''; // Clear the dots
-      thinkingMessage.textContent = data; // Update with the actual response
     } else {
       throw new Error(message);
     }
   } catch (error) {
     thinkingMessage.textContent = `Error: ${error.message}`;
-    thinkingMessage.classList.remove('thinking');
-    thinkingMessage.innerHTML = `Error: ${error.message}`;
     thinkingMessage.classList.add('error');
   }
 });

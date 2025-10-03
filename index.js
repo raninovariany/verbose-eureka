@@ -63,8 +63,7 @@ const conversationIsValid = conversation.every((message) => {
   const keys = Object.keys(message);
   const keyLengthIsValid = keys.length === 2;
   const keyContainsValidName = keys.every(key => ['role', 'text'].includes(key));
-
-  if (!keyContainsValidName || !keyContainsValidName) return false;
+  if (!keyLengthIsValid || !keyContainsValidName) return false;
 
 // kondisi keempat
 // -- role harus berupa 'user' | 'model'
